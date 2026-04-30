@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at top left, rgba(217, 119, 6, 0.12), transparent 32%),
+      radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.14), transparent 28%),
+      linear-gradient(180deg, #f5f0e8 0%, #fbfaf7 100%);
+    color: #101828;
+    font-family: var(--font-body), sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  .bg-ink {
+    background-color: #101828;
+  }
+
+  .text-ink {
+    color: #101828;
+  }
+
+  .bg-paper {
+    background-color: #f5f0e8;
+  }
+
+  .text-paper {
+    color: #f5f0e8;
+  }
+
+  .border-sand {
+    border-color: #e7dccd;
+  }
+
+  .bg-sand {
+    background-color: #e7dccd;
+  }
+
+  .text-sand {
+    color: #e7dccd;
+  }
+
+  .bg-ember {
+    background-color: #d97706;
+  }
+
+  .text-ember {
+    color: #d97706;
+  }
+
+  .bg-teal {
+    background-color: #0f766e;
+  }
+
+  .text-teal {
+    color: #0f766e;
+  }
+
+  .bg-rose {
+    background-color: #9f1239;
+  }
+
+  .text-rose {
+    color: #9f1239;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 20px 60px rgba(16, 24, 40, 0.12);
+  }
+
+  .bg-brand-gradient {
+    background: linear-gradient(135deg, #101828 0%, #0f172a 58%, #0f766e 100%);
+  }
+}
