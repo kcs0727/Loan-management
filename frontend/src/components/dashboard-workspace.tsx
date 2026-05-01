@@ -114,7 +114,7 @@ export function DashboardWorkspace({ role }: { role: Role }) {
                   <div className="rounded-2xl border border-sand bg-paper p-4" key={loan._id}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-ink">{typeof loan.borrower === 'string' ? loan.borrower : loan.borrower.name}</p>
+                        <p className="font-semibold text-ink">{typeof loan.borrower === 'string' ? loan.borrower : loan.borrower?.name ?? 'Unknown'}</p>
                         <p className="text-sm text-slate-600">₹{loan.principalAmount.toLocaleString('en-IN')} over {loan.tenureDays} days</p>
                       </div>
                       <div className="flex items-center gap-3">
@@ -160,7 +160,7 @@ export function DashboardWorkspace({ role }: { role: Role }) {
                   <div className="rounded-2xl border border-sand bg-paper p-4" key={loan._id}>
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-ink">{typeof loan.borrower === 'string' ? loan.borrower : loan.borrower.name}</p>
+                        <p className="font-semibold text-ink">{typeof loan.borrower === 'string' ? loan.borrower : loan.borrower?.name ?? 'Unknown'}</p>
                         <p className="text-sm text-slate-600">Repayment ₹{loan.totalRepayment.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-3">
@@ -204,7 +204,7 @@ export function DashboardWorkspace({ role }: { role: Role }) {
                     <div className="rounded-2xl border border-sand bg-paper p-4" key={loan._id}>
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <p className="font-semibold text-ink">{typeof loan.borrower === 'string' ? loan.borrower : loan.borrower.name}</p>
+                          <p className="font-semibold text-ink">{typeof loan.borrower === 'string' ? loan.borrower : loan.borrower?.name ?? 'Unknown'}</p>
                           <p className="text-sm text-slate-600">Outstanding: ₹{outstandingBalance.toFixed(2)}</p>
                         </div>
                         <div className="flex items-center gap-3">

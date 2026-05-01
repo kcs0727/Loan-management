@@ -107,7 +107,7 @@ export function BorrowerWorkflow() {
     }
 
     async function applyForLoan() {
-        const confirmLogout = window.confirm("Are you sure you want to logout?");
+        const confirmLogout = window.confirm("Are you sure you want to apply for loan?");
         if (!confirmLogout) return;
 
         // prevent creating new application if active application exists

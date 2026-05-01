@@ -29,7 +29,7 @@ export function createApp() {
             optionsSuccessStatus: 204
         })
     );
-    
+
     app.use(express.json({ limit: '2mb' }));
     app.use(cookieParser());
 
@@ -38,6 +38,10 @@ export function createApp() {
     });
 
     app.use('/api', router);
+    app.get("/", (req, res) => {
+        res.send("it is working");
+    })
+    
     app.use(notFound);
     app.use(errorHandler);
 
