@@ -83,9 +83,9 @@ export function SiteHeader() {
 
                     {user ? (
                         <>
-                            <button onClick={() => setShowProfile(true)} className="rounded-xl px-2 py-1 sm:rounded-full sm:px-4 sm:py-2 bg-white text-ink transition hover:-translate-y-0.5 hover:bg-ink cursor-pointer" type="button">
+                            {/* <button onClick={() => setShowProfile(true)} className="rounded-xl px-2 py-1 sm:rounded-full sm:px-4 sm:py-2 bg-white text-ink transition hover:-translate-y-0.5 hover:bg-ink cursor-pointer" type="button">
                                 Profile
-                            </button>
+                            </button> */}
                             <button className="rounded-xl px-2 py-1 sm:rounded-full sm:px-4 sm:py-2 bg-teal text-white transition hover:-translate-y-0.5 hover:bg-teal/90 cursor-pointer" onClick={handleLogout} type="button">
                                 Logout
                             </button>
