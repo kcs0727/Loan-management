@@ -40,8 +40,14 @@ export async function register(request: Request, response: Response): Promise<vo
   const user = await UserModel.create({ name, email, passwordHash, role: 'BORROWER' });
   const token = signToken(String(user._id), user.role, user.email);
 
+  const cookieOptions = {
+    httpOnly: true,
+    secure: env.isProduction,
+    sameSite: env.isProduction ? ('none' as const) : ('lax' as const)
+  };
+
   response
-    .cookie('token', token, { httpOnly: true, sameSite: 'lax', secure: false })
+    .cookie('token', token, cookieOptions)
     .status(201)
     .json({
       ...authResponse(user),
@@ -70,8 +76,14 @@ export async function login(request: Request, response: Response): Promise<void>
   await user.save();
 
   const token = signToken(String(user._id), user.role, user.email);
+  const cookieOptions = {
+    httpOnly: true,
+    secure: env.isProduction,
+    sameSite: env.isProduction ? ('none' as const) : ('lax' as const)
+  };
+
   response
-    .cookie('token', token, { httpOnly: true, sameSite: 'lax', secure: false })
+    .cookie('token', token, cookieOptions)
     .json({
       ...authResponse(user),
       token
@@ -79,7 +91,13 @@ export async function login(request: Request, response: Response): Promise<void>
 }
 
 export async function logout(_request: Request, response: Response): Promise<void> {
-  response.clearCookie('token').json({ message: 'Logged out' });
+  const cookieOptions = {
+    httpOnly: true,
+    secure: env.isProduction,
+    sameSite: env.isProduction ? ('none' as const) : ('lax' as const)
+  };
+
+  response.clearCookie('token', cookieOptions).json({ message: 'Logged out' });
 }
 
 export async function me(request: Request, response: Response): Promise<void> {

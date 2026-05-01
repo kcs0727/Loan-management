@@ -17,6 +17,8 @@ export const env = {
   jwtSecret: requiredEnv('JWT_SECRET', 'dev-secret-change-me'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
   corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:3000',
+  nodeEnv: process.env.NODE_ENV ?? 'development',
+  isProduction: (process.env.NODE_ENV ?? 'development') === 'production',
   cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME,
   cloudinaryApiKey: process.env.CLOUDINARY_API_KEY,
   cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET
